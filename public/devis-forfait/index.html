@@ -1,0 +1,195 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Devis au forfait freelance et calcul du prix de mission | Skoria</title><link rel="canonical" href="https://skoria-atelier-freelance.onrender.com/devis-forfait/"><meta name="robots" content="index,follow"><meta name="description" content="Testez l’effet des dépassements sur une mission au forfait. Exemple à 4 400 € HT, simulateur de tarif réalisé et feuille de calcul Excel."><style>:root{--dark:#2e3164;--paper:#f8f8ff;--light:#ffdb9f}*{box-sizing:border-box}html{background:var(--paper);color:#1a2a34;font:18px/1.68 system-ui,sans-serif}body{margin:auto;width:min(94%,860px);padding:0 10px}header,footer{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #b9c5c7;font-size:15px}footer{margin:48px 0;border-top:1px solid #b9c5c7;border-bottom:none}header b{font-size:25px;letter-spacing:-1px}a{color:var(--dark);text-underline-offset:4px;text-decoration-thickness:1.4px;overflow-wrap:anywhere}h1,h2,h3{line-height:1.14;letter-spacing:-.03em;color:var(--dark);text-wrap:balance}h1{font-size:clamp(36px,5vw,56px);margin:12px 0 24px}h2{font-size:1.8rem;margin-top:52px}h3{margin-top:34px}small{font-size:13px;letter-spacing:.07em;font-weight:700}article>p:first-of-type{font-size:1.18rem}section{background:var(--dark);color:white;border-radius:20px;padding:clamp(16px,4vw,34px);margin:30px 0;font-size:16px}section h2{color:white;margin:0}form,output{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}output{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));margin:22px 0;color:var(--light)}output div{border-top:1px solid #ffffff66;padding-top:10px}output b{display:block;font-size:1.34rem;overflow-wrap:anywhere}label{display:flex;flex-direction:column;justify-content:space-between}input{width:100%;border:0;border-radius:7px;font:inherit;padding:10px;margin-top:5px}button,.file{display:inline-block;background:var(--light);color:var(--dark);border:0;border-radius:8px;padding:12px 17px;font:600 16px system-ui;text-decoration:none;cursor:pointer}button{background:transparent;color:white;border:1px solid #ffffff99;margin:5px 0}figure{margin:24px 0;overflow:auto}table{font-size:16px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px;text-align:left;border-bottom:1px solid #bdcbcd}th,blockquote,pre{background:#e2ecec;color:#163542}blockquote,pre{padding:16px;margin:22px 0;overflow:auto}nav{margin-top:30px}nav a{display:block;padding:20px 0;border-top:1px solid #9aafb4;font-size:1.15rem;font-weight:650}nav p{margin-top:-10px;font-size:.94rem}code{overflow-wrap:anywhere}@media print{section,section h2,output{color:black;background:white}button{display:none}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Devis au forfait freelance et calcul du prix de mission","datePublished":"2026-12-17","url":"https://skoria-atelier-freelance.onrender.com/devis-forfait/","description":"Testez l’effet des dépassements sur une mission au forfait. Exemple à 4 400 € HT, simulateur de tarif réalisé et feuille de calcul Excel.","inLanguage":"fr","author":{"@type":"Organization","name":"Skoria"}}</script></head><body><header><b>Skoria</b><a href="/">Atelier freelance</a></header><main><article><div style="margin-top:34px"><small>EXERCICE 02 / 03</small></div><h1>Devis au forfait freelance et calcul du prix de mission</h1><p>Un freelance prévoit huit jours à 450 € pour une mission et doit acheter 400 € de prestations externes. La base de son devis atteint 4 000 € HT. En ajoutant une réserve de 10 % sur l’ensemble, il propose un <strong>forfait de 4 400 € HT</strong>. Si la mission prend finalement dix jours, son tarif réalisé après frais externes tombe à 400 € par jour.</p>
+<section><h2>Que reste-t-il après les frais ?</h2><p>La réserve porte sur le travail et les achats externes.</p><form><label>Jours prévus<input type="number" min="0" max="1000000000" required step="0.01" value="8"></label><label>Tarif par jour (€ HT)<input type="number" min="0" max="1000000000" required step="0.01" value="450"></label><label>Achats externes (€ HT)<input type="number" min="0" max="1000000000" required step="0.01" value="400"></label><label>Réserve (%)<input type="number" min="0" max="1000000000" required step="0.01" value="10"></label><label>Jours réellement passés<input type="number" min="0" max="1000000000" required step="0.01" value="10"></label></form><output aria-live="polite"></output><a class="file" href="https://skoria-atelier-freelance.onrender.com/devis-forfait/modele.xlsx" download>Télécharger le modèle Excel</a> <button type="button">Réinitialiser</button><p style="margin-bottom:0;font-size:14px">Modifiez une valeur pour recalculer les résultats. Les données saisies restent dans cet onglet.</p></section>
+<script>const fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:2}),eur=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});function calc(v){const [j,t,f,r,x]=v,b=j*t+f,p=Math.round(b*(100+r))/100;return j&&x&&t?[["Prix proposé",eur(p)],["TJM réalisé",eur((p-f)/x)],["Écart à la cible",eur(p-f-x*t)]]:null}
+const f=document.querySelector('form'),o=document.querySelector('output')
+function update(){let a=f.checkValidity()?calc(Array.from(f.elements,x=>x.valueAsNumber)):null;o.replaceChildren();if(!a){o.textContent='Vérifiez les montants et les durées. Les données doivent être positives ou nulles et cohérentes entre elles.';return}for(let [label,n] of a){let p=document.createElement('div'),v=document.createElement('b');v.textContent=n;p.append(label,v);o.append(p)}}
+f.oninput=update;f.onsubmit=e=>e.preventDefault();document.querySelector('button').onclick=()=>{f.reset();update()};update()</script>
+
+<h2>Décomposer une mission avant de fixer son prix</h2>
+<p>Léa prépare la refonte du tableau de suivi commercial d’une petite entreprise. Le client souhaite retrouver ses ventes par canal, comparer les résultats au budget et disposer d’une notice pour mettre à jour les données. Il fournit deux exports mensuels. Une graphiste intervient pour préparer une série de pictogrammes au prix convenu de 400 € HT.</p>
+<p>La première estimation de Léa tient en une phrase, « environ une semaine pour construire le tableau ». Lorsqu’elle décrit les étapes, elle retrouve trois jours supplémentaires de préparation, de contrôle et de transmission. À 450 € par jour, ces tâches représentent 1 350 €. Les oublier au devis absorberait largement la réserve prévue pour les imprévus.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Résultat observable</th>
+<th align="right">Jours</th>
+<th align="right">Valeur au tarif de référence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cadrage</td>
+<td>Liste validée des indicateurs</td>
+<td align="right">0,5</td>
+<td align="right">225 €</td>
+</tr>
+<tr>
+<td>Étude des exports</td>
+<td>Correspondance entre les champs</td>
+<td align="right">1</td>
+<td align="right">450 €</td>
+</tr>
+<tr>
+<td>Préparation des données</td>
+<td>Fichier de travail reproductible</td>
+<td align="right">1,5</td>
+<td align="right">675 €</td>
+</tr>
+<tr>
+<td>Construction du tableau</td>
+<td>Trois vues opérationnelles</td>
+<td align="right">2</td>
+<td align="right">900 €</td>
+</tr>
+<tr>
+<td>Tests et rapprochements</td>
+<td>Totaux comparés aux exports</td>
+<td align="right">1</td>
+<td align="right">450 €</td>
+</tr>
+<tr>
+<td>Présentation et corrections</td>
+<td>Un retour consolidé traité</td>
+<td align="right">1</td>
+<td align="right">450 €</td>
+</tr>
+<tr>
+<td>Documentation et transmission</td>
+<td>Notice et séance de prise en main</td>
+<td align="right">1</td>
+<td align="right">450 €</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>Mission complète</td>
+<td align="right">8</td>
+<td align="right">3 600 €</td>
+</tr>
+</tbody></table></figure>
+<p>Pour améliorer votre estimation, remplacez chaque verbe vague par un résultat que le client pourra constater. « Tester les données » devient par exemple « comparer les ventes de deux mois aux totaux des fichiers sources et expliquer les écarts ». Cette formulation donne un point d’arrêt à la tâche et permet de décider si une nouvelle demande prolonge la mission.</p>
+<h3>Pourquoi reprendre son tarif journalier dans un forfait ?</h3>
+<p>Le client achète les livrables convenus. Le freelance doit néanmoins savoir combien de temps il peut leur consacrer. Léa utilise son <a href="https://skoria-atelier-freelance.onrender.com/calcul-tjm/">tarif journalier calculé sur ses jours facturables</a> comme référence interne. À ce tarif, huit jours immobilisent une capacité de production qui aurait pu rapporter 3 600 € sur une autre mission comparable.</p>
+<p>Cette valeur représente un objectif commercial pour son travail. Elle diffère d’un coût salarial ou d’une charge comptable enregistrée pour chaque journée. La distinction devient importante au moment de parler de marge.</p>
+<h2>Construire le prix de 4 400 € HT</h2>
+<p>Léa ajoute les 400 € de la graphiste à ses 3 600 € de travail prévu. Elle choisit ensuite une réserve égale à 10 % de cette base. Cette hypothèse couvre une partie des variations possibles sur les interventions externes et sur sa propre charge de travail.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Poste</th>
+<th>Calcul</th>
+<th align="right">Montant HT</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Travail prévu</td>
+<td>8 × 450 €</td>
+<td align="right">3 600 €</td>
+</tr>
+<tr>
+<td>Intervention externe</td>
+<td>Prix confirmé</td>
+<td align="right">400 €</td>
+</tr>
+<tr>
+<td>Base de calcul</td>
+<td>3 600 + 400</td>
+<td align="right">4 000 €</td>
+</tr>
+<tr>
+<td>Réserve</td>
+<td>4 000 × 10 %</td>
+<td align="right">400 €</td>
+</tr>
+<tr>
+<td>Prix proposé</td>
+<td>4 000 + 400</td>
+<td align="right">4 400 €</td>
+</tr>
+</tbody></table></figure>
+<p>Si Léa avait appliqué les 10 % à son seul travail, elle aurait ajouté 360 € et obtenu un forfait de 4 360 €. Le choix de la base change donc le prix de 40 €. Consignez cette hypothèse dans votre feuille de calcul, surtout lorsque les achats externes représentent une part importante du projet.</p>
+<h3>Une majoration de 10 % correspond-elle à 10 % du prix de vente ?</h3>
+<p>La réserve de 400 € représente 10 % de la base de 4 000 €, mais seulement 9,09 % des 4 400 € proposés. Pour obtenir un écart égal à 10 % du prix de vente avec une base inchangée, il faudrait diviser 4 000 € par 0,90, soit environ 4 444,44 €.</p>
+<p>Dans les deux cas, on mesure l’écart entre le prix et une estimation valorisée au tarif cible. Pour savoir ce que la mission apporte réellement à l’entreprise, il faut encore connaître les dépenses supportées, les autres charges de l’activité et la façon dont le travail de l’indépendant est rémunéré. Évitez de présenter les 400 € de réserve comme un bénéfice acquis.</p>
+<h2>Combien de jours de dépassement le forfait peut-il absorber ?</h2>
+<p>Une fois les 400 € externes réglés, il reste 4 000 € pour le temps de Léa. Divisés par 450 €, ils permettent de consacrer environ 8,89 jours à la mission tout en maintenant le tarif visé. La réserve couvre donc un peu moins d’une journée. Avec une convention de sept heures par jour, la latitude représente environ six heures et treize minutes.</p>
+<figure><table>
+<thead>
+<tr>
+<th align="right">Temps finalement passé</th>
+<th align="right">Tarif réalisé après achat externe</th>
+<th align="right">Écart total au tarif cible</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">7 jours</td>
+<td align="right">571,43 €/j</td>
+<td align="right">+850 €</td>
+</tr>
+<tr>
+<td align="right">8 jours</td>
+<td align="right">500 €/j</td>
+<td align="right">+400 €</td>
+</tr>
+<tr>
+<td align="right">8,5 jours</td>
+<td align="right">470,59 €/j</td>
+<td align="right">+175 €</td>
+</tr>
+<tr>
+<td align="right">9 jours</td>
+<td align="right">444,44 €/j</td>
+<td align="right">−50 €</td>
+</tr>
+<tr>
+<td align="right">10 jours</td>
+<td align="right">400 €/j</td>
+<td align="right">−500 €</td>
+</tr>
+</tbody></table></figure>
+<p>Pour lire la dernière ligne, reprenez la somme qui reste après paiement de la graphiste. Dix jours de travail au tarif de référence auraient produit 4 500 €. Le forfait en laisse 4 000 €. L’écart de 500 € mesure le manque à gagner par rapport à cette référence commerciale.</p>
+<h3>Que se passe-t-il si le prestataire augmente aussi son prix ?</h3>
+<p>Avec dix jours de travail et une facture externe de 550 €, le tarif réalisé tombe à 385 € par jour. L’écart au tarif cible atteint 650 €. Pour retrouver le tarif de 450 € sur ces dix jours, il aurait fallu convenir d’un prix de 5 050 € HT hors réserve supplémentaire. Ce calcul sert à préparer une nouvelle proposition lorsque le périmètre évolue.</p>
+<p>Demandez au prestataire la durée de validité de son prix, le nombre de versions incluses et le coût des reprises. Un devis externe à 400 € pour trois visuels et un devis à 400 € pour une bibliothèque entière ne couvrent pas la même demande. Joignez les spécifications utiles à votre feuille de travail.</p>
+<h2>Préparer une proposition que le client pourra comparer</h2>
+<p>Le <a href="https://www.skoria.fr/documents/devis">modèle de devis de travaux commenté par Skoria</a> offre un exemple concret de décomposition en postes, quantités et prix. Pour une prestation intellectuelle, adaptez cette présentation aux livrables et aux unités pertinentes, par exemple une séance de cadrage, trois vues et une formation. Les conditions particulières d’un chantier restent propres à cette activité.</p>
+<p>Une proposition de mission gagne à distinguer ce qui est fourni, ce que le client prépare et ce qui déclencherait une estimation complémentaire. Voici comment Léa traduit son chiffrage en trois engagements vérifiables.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Inclus dans le prix</th>
+<th>À estimer séparément</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Données</td>
+<td>Deux exports de structure convenue</td>
+<td>Connexion directe à une troisième source</td>
+</tr>
+<tr>
+<td>Restitution</td>
+<td>Trois vues et une notice</td>
+<td>Tableau supplémentaire pour une autre équipe</td>
+</tr>
+<tr>
+<td>Corrections</td>
+<td>Une liste consolidée après démonstration</td>
+<td>Changement de définition des indicateurs déjà validés</td>
+</tr>
+</tbody></table></figure>
+<p>Léa propose au client de transmettre les deux exports anonymisés avant le démarrage. À réception, elle vérifie quelques lignes et compare les noms de colonnes à ceux utilisés pendant le cadrage. Si la structure diffère, elle peut estimer la reprise pendant que le calendrier reste modifiable.</p>
+<h3>Répondre à une demande de réduction</h3>
+<p>Le client dispose finalement de 4 000 € HT. En conservant les 400 € externes et une réserve de 10 % sur la base, la valeur disponible pour la production devient 4 000 ÷ 1,10 − 400, soit 3 236,36 €. À 450 € par jour, cela correspond à environ 7,19 jours. Léa doit donc dégager un peu plus de huit dixièmes de journée pour conserver ses hypothèses.</p>
+<p>Elle peut proposer une version à deux vues si le retrait de la troisième fait réellement gagner une journée de construction et de tests. Sept jours à 450 €, plus 400 € externes et 10 % de réserve donnent 3 905 € HT. La différence de budget correspond alors à une modification visible du résultat livré.</p>
+<h2>Suivre la mission avant que la réserve soit épuisée</h2>
+<p>Après quatre jours, Léa a terminé le cadrage, l’étude des exports et la préparation des données. Ces trois tâches devaient consommer trois jours. Il reste cinq jours de travail estimé. La projection atteint donc neuf jours et le tarif attendu passe sous 450 €. Attendre la livraison pour refaire le calcul laisserait peu de possibilités d’ajustement.</p>
+<p>Reprenez le <a href="https://skoria-atelier-freelance.onrender.com/plan-de-charge/">plan de charge des quatre prochaines semaines</a> pour vérifier où placer la journée supplémentaire. Si une décision du client est nécessaire, formulez la question en termes de priorité, de date et de conséquence sur le livrable. Gardez la trace de la décision avec la version du devis concernée.</p>
+<p>Pour les règlements fractionnés, reportez les dates et montants convenus dans un <a href="https://skoria-balance-agee.pages.dev/echeancier-facture/">échéancier de paiement</a>. Un acompte modifie la chronologie de l’encaissement. Le prix total et le temps nécessaire à la production restent les mêmes.</p>
+<h2>Questions fréquentes</h2>
+<h3>Faut-il afficher le TJM sur la proposition ?</h3>
+<p>Vous pouvez conserver le détail des jours dans votre estimation interne et présenter au client un prix par ensemble de livrables. Si des journées supplémentaires sont proposées en option, précisez ce qui déclenche leur recours et comment les deux parties valident leur ajout.</p>
+<h3>Quel pourcentage de réserve choisir ?</h3>
+<p>Reprenez plusieurs projets comparables et mesurez la différence entre les jours estimés et réalisés. Repérez les causes qui se répètent. Une réunion de lancement systématiquement oubliée mérite une ligne dans le devis de base. Une incertitude sur la qualité de données encore indisponibles peut justifier un diagnostic préalable.</p>
+<h3>Comment tester rapidement un chiffrage ?</h3>
+<p>Dans l’exemple, remplacez huit journées par dix dans le suivi du temps réalisé tout en conservant 4 400 € de prix et 400 € d’achats. Le tarif obtenu doit être de 400 € par jour. Si le prix augmente automatiquement avec le temps passé, vous êtes en train de recalculer le devis initial au lieu de mesurer la rentabilité du forfait signé.</p>
+</article></main><footer>Skoria · 17 décembre 2026 · Exercices fictifs réalisés avec assistance IA. Vérifiez les hypothèses avec vos propres documents.</footer></body></html>

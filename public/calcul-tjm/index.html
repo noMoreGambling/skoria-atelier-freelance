@@ -1,0 +1,205 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calcul du TJM freelance et des jours facturables | Skoria</title><link rel="canonical" href="https://skoria-atelier-freelance.onrender.com/calcul-tjm/"><meta name="robots" content="index,follow"><meta name="description" content="Combien facturer par jour pour atteindre 72 000 € HT ? Essayez le simulateur et le modèle Excel avec vos jours disponibles et vos périodes sans mission."><style>:root{--dark:#2e3164;--paper:#f8f8ff;--light:#ffdb9f}*{box-sizing:border-box}html{background:var(--paper);color:#1a2a34;font:18px/1.68 system-ui,sans-serif}body{margin:auto;width:min(94%,860px);padding:0 10px}header,footer{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #b9c5c7;font-size:15px}footer{margin:48px 0;border-top:1px solid #b9c5c7;border-bottom:none}header b{font-size:25px;letter-spacing:-1px}a{color:var(--dark);text-underline-offset:4px;text-decoration-thickness:1.4px;overflow-wrap:anywhere}h1,h2,h3{line-height:1.14;letter-spacing:-.03em;color:var(--dark);text-wrap:balance}h1{font-size:clamp(36px,5vw,56px);margin:12px 0 24px}h2{font-size:1.8rem;margin-top:52px}h3{margin-top:34px}small{font-size:13px;letter-spacing:.07em;font-weight:700}article>p:first-of-type{font-size:1.18rem}section{background:var(--dark);color:white;border-radius:20px;padding:clamp(16px,4vw,34px);margin:30px 0;font-size:16px}section h2{color:white;margin:0}form,output{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}output{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));margin:22px 0;color:var(--light)}output div{border-top:1px solid #ffffff66;padding-top:10px}output b{display:block;font-size:1.34rem;overflow-wrap:anywhere}label{display:flex;flex-direction:column;justify-content:space-between}input{width:100%;border:0;border-radius:7px;font:inherit;padding:10px;margin-top:5px}button,.file{display:inline-block;background:var(--light);color:var(--dark);border:0;border-radius:8px;padding:12px 17px;font:600 16px system-ui;text-decoration:none;cursor:pointer}button{background:transparent;color:white;border:1px solid #ffffff99;margin:5px 0}figure{margin:24px 0;overflow:auto}table{font-size:16px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px;text-align:left;border-bottom:1px solid #bdcbcd}th,blockquote,pre{background:#e2ecec;color:#163542}blockquote,pre{padding:16px;margin:22px 0;overflow:auto}nav{margin-top:30px}nav a{display:block;padding:20px 0;border-top:1px solid #9aafb4;font-size:1.15rem;font-weight:650}nav p{margin-top:-10px;font-size:.94rem}code{overflow-wrap:anywhere}@media print{section,section h2,output{color:black;background:white}button{display:none}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Calcul du TJM freelance et des jours facturables","datePublished":"2026-12-17","url":"https://skoria-atelier-freelance.onrender.com/calcul-tjm/","description":"Combien facturer par jour pour atteindre 72 000 € HT ? Essayez le simulateur et le modèle Excel avec vos jours disponibles et vos périodes sans mission.","inLanguage":"fr","author":{"@type":"Organization","name":"Skoria"}}</script></head><body><header><b>Skoria</b><a href="/">Atelier freelance</a></header><main><article><div style="margin-top:34px"><small>EXERCICE 01 / 03</small></div><h1>Calcul du TJM freelance et des jours facturables</h1><p>Pour viser <strong>72 000 € de chiffre d’affaires hors taxes avec 160 jours facturés</strong>, un freelance doit réaliser en moyenne <strong>450 € HT par jour</strong>. La formule tient en une division. Le travail le plus utile consiste à vérifier les 160 jours. Sur un calendrier de 220 jours disponibles, il faut ici réserver 40 jours au fonctionnement de l’activité et tenir compte de 20 jours sans mission.</p>
+<section><h2>Calculer son tarif journalier</h2><p>Les jours de gestion et d’intercontrat sont distincts.</p><form><label>CA annuel visé (€ HT)<input type="number" min="0" max="1000000000" required step="0.01" value="72000"></label><label>Jours disponibles<input type="number" min="0" max="1000000000" required step="0.01" value="220"></label><label>Jours de gestion interne<input type="number" min="0" max="1000000000" required step="0.01" value="40"></label><label>Jours sans mission<input type="number" min="0" max="1000000000" required step="0.01" value="20"></label></form><output aria-live="polite"></output><a class="file" href="https://skoria-atelier-freelance.onrender.com/calcul-tjm/modele.xlsx" download>Télécharger le modèle Excel</a> <button type="button">Réinitialiser</button><p style="margin-bottom:0;font-size:14px">Modifiez une valeur pour recalculer les résultats. Les données saisies restent dans cet onglet.</p></section>
+<script>const fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:2}),eur=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});function calc(v){const [ca,j,f,s]=v,n=j-f-s;return n>0?[["Jours facturables",n],["TJM moyen",eur(ca/n)],["Part facturable",fmt(n*100/j)+" %"]]:null}
+const f=document.querySelector('form'),o=document.querySelector('output')
+function update(){let a=f.checkValidity()?calc(Array.from(f.elements,x=>x.valueAsNumber)):null;o.replaceChildren();if(!a){o.textContent='Vérifiez les montants et les durées. Les données doivent être positives ou nulles et cohérentes entre elles.';return}for(let [label,n] of a){let p=document.createElement('div'),v=document.createElement('b');v.textContent=n;p.append(label,v);o.append(p)}}
+f.oninput=update;f.onsubmit=e=>e.preventDefault();document.querySelector('button').onclick=()=>{f.reset();update()};update()</script>
+
+<h2>Comment calculer son TJM à partir du calendrier réel ?</h2>
+<p>Le taux journalier moyen, ou TJM, exprime le montant facturé pour une journée de prestation. Au moment de préparer un tarif, travaillez dans l’ordre inverse. Déterminez ce que les missions doivent rapporter sur l’année, estimez combien de jours vous pourrez réellement vendre et divisez le premier chiffre par le second.</p>
+<p>Prenons le cas de Léa, consultante indépendante. Elle a déjà retiré du calendrier ses congés, les jours fériés qu’elle ne travaille pas et ses autres absences prévues. Il lui reste 220 jours pour faire fonctionner son activité. Ce chiffre vient de son agenda personnel. Vous pouvez le remplacer par votre propre nombre de jours disponibles, y compris si vous travaillez quatre jours par semaine.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Calcul</th>
+<th align="right">Jours restants</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Calendrier disponible après absences</td>
+<td>Base de départ</td>
+<td align="right">220</td>
+</tr>
+<tr>
+<td>Prospection et préparation des propositions</td>
+<td>220 − 18</td>
+<td align="right">202</td>
+</tr>
+<tr>
+<td>Administration, facturation et suivi des paiements</td>
+<td>202 − 10</td>
+<td align="right">192</td>
+</tr>
+<tr>
+<td>Formation et amélioration des outils</td>
+<td>192 − 8</td>
+<td align="right">184</td>
+</tr>
+<tr>
+<td>Autres tâches internes</td>
+<td>184 − 4</td>
+<td align="right">180</td>
+</tr>
+<tr>
+<td>Créneaux restés sans mission</td>
+<td>180 − 20</td>
+<td align="right">160</td>
+</tr>
+</tbody></table></figure>
+<p>Les 40 jours de tâches internes correspondent à du travail réel. Les 20 jours sans mission représentent les créneaux que Léa aurait pu vendre et qui sont restés libres. Une journée passée à rédiger un devis entre deux projets appartient à la première catégorie. La déduire une deuxième fois au titre de l’intermission ferait monter artificiellement le tarif.</p>
+<h3>Partir des semaines passées pour estimer les journées internes</h3>
+<p>Ouvrez les douze dernières semaines de votre agenda. Pour chaque demi-journée, notez l’activité dominante et le dossier concerné. Rapprochez ensuite ces observations des factures et des prestations au forfait. Cette lecture fait souvent apparaître du temps commercial dissimulé dans des rendez-vous étiquetés au nom du client.</p>
+<p>Un entretien de découverte avant signature relève de la prospection dans notre exemple. Un atelier prévu dans la mission appartient au temps de production, même si la facture ne détaille pas les heures. Pour les activités très fractionnées, additionnez les durées avant de les convertir en jours. Cinq appels de trente minutes représentent deux heures et demie, bien loin de cinq demi-journées.</p>
+<p>Séparez les tâches qui reviennent tous les mois des dépenses de temps ponctuelles. Une refonte de portfolio de quatre jours réalisée une seule fois pendant les douze semaines observées ne justifie pas forcément de prévoir seize jours de portfolio l’année suivante. Inscrivez cet effort à la période où vous comptez le renouveler.</p>
+<h2>Pourquoi 450 € par jour et non 327 € ?</h2>
+<p>En divisant 72 000 € par 220, Léa obtiendrait 327,27 € après arrondi. Si elle appliquait ce prix à ses 160 jours prévus, elle facturerait 52 363,20 €. Il manquerait presque 20 000 € à l’objectif. Cette erreur vient d’un décalage entre le nombre de jours utilisés dans le devis et ceux qui apparaîtront sur les factures.</p>
+<figure><table>
+<thead>
+<tr>
+<th align="right">Jours vendus</th>
+<th align="right">TJM exact ou arrondi au centime</th>
+<th align="right">CA obtenu à 450 € par jour</th>
+<th align="right">Écart sur la cible</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">140</td>
+<td align="right">514,29 €</td>
+<td align="right">63 000 €</td>
+<td align="right">−9 000 €</td>
+</tr>
+<tr>
+<td align="right">150</td>
+<td align="right">480 €</td>
+<td align="right">67 500 €</td>
+<td align="right">−4 500 €</td>
+</tr>
+<tr>
+<td align="right">160</td>
+<td align="right">450 €</td>
+<td align="right">72 000 €</td>
+<td align="right">0 €</td>
+</tr>
+<tr>
+<td align="right">170</td>
+<td align="right">423,53 €</td>
+<td align="right">76 500 €</td>
+<td align="right">+4 500 €</td>
+</tr>
+<tr>
+<td align="right">180</td>
+<td align="right">400 €</td>
+<td align="right">81 000 €</td>
+<td align="right">+9 000 €</td>
+</tr>
+</tbody></table></figure>
+<p>À 400 € par jour, Léa doit vendre les 180 jours qui restent après ses tâches internes. Il ne lui reste aucune place pour un projet décalé ou un créneau vide. À 480 €, elle peut atteindre le même objectif avec dix journées vendues de moins que dans son scénario central.</p>
+<p>Ces comparaisons servent à préparer une négociation. Si un client demande un tarif réduit en échange de volume, vérifiez le nombre de journées effectivement réservées, leur placement et les possibilités de report. Dix jours fermes regroupés sur deux semaines et dix jours optionnels répartis sur cinq mois n’ont pas le même effet sur le reste du calendrier.</p>
+<h2>Relier la cible de chiffre d’affaires au revenu recherché</h2>
+<p>Les 72 000 € de cet exemple constituent une hypothèse de chiffre d’affaires. Pour construire votre propre cible, relevez vos dépenses professionnelles récurrentes, les coûts liés aux missions, la rémunération recherchée et les sommes à prévoir selon votre situation. Le passage entre chiffre d’affaires et revenu disponible dépend des hypothèses retenues.</p>
+<p>Le <a href="https://www.skoria.fr/simulateurs/tjm">simulateur de TJM de Skoria</a> permet de travailler à partir d’un objectif de revenu. Avant de reporter un résultat dans le modèle, vérifiez quelles dépenses et quelles périodes sont déjà prises en compte. Si le résultat exprime directement un tarif calculé sur un nombre de jours donné, retrouvez sa base annuelle avant de changer le calendrier.</p>
+<h3>Que faire des achats refacturés ?</h3>
+<p>Supposons que Léa réalise 72 000 € de prestations et facture aussi 4 000 € pour des intervenants extérieurs qui lui ont coûté exactement cette somme. Le montant total facturé atteint 76 000 €. Le diviser par 160 donnerait 475 €. Or les prestations réalisées par Léa elle-même représentent toujours 450 € par jour.</p>
+<p>Pour suivre le prix de son temps, elle tient une colonne séparée pour les achats liés aux projets. Cette distinction sert au pilotage commercial. Conservez les montants complets des pièces dans votre suivi comptable. Lorsque les frais varient d’une mission à l’autre, le <a href="https://skoria-atelier-freelance.onrender.com/devis-forfait/">calcul d’un devis au forfait</a> permet de les intégrer au prix du projet puis de retrouver le tarif réellement obtenu sur le travail personnel.</p>
+<h2>Construire un tableau de suivi dans Excel</h2>
+<p>Créez une ligne par mois et inscrivez les jours disponibles, les jours internes, les créneaux sans mission et les jours de prestation. Ajoutez le montant HT des prestations réalisées pendant le mois. Pour comparer les mois, adoptez la même règle de rattachement du travail et du chiffre d’affaires, notamment quand une facture couvre plusieurs périodes.</p>
+<p>Voici un premier trimestre fictif. Le chiffre d’affaires présenté ici concerne uniquement les prestations de Léa.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Mois</th>
+<th align="right">Disponibles</th>
+<th align="right">Internes</th>
+<th align="right">Sans mission</th>
+<th align="right">Prestations</th>
+<th align="right">CA HT</th>
+<th align="right">TJM réalisé</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Janvier</td>
+<td align="right">20</td>
+<td align="right">4</td>
+<td align="right">3</td>
+<td align="right">13</td>
+<td align="right">5 850 €</td>
+<td align="right">450 €</td>
+</tr>
+<tr>
+<td>Février</td>
+<td align="right">18</td>
+<td align="right">3</td>
+<td align="right">1</td>
+<td align="right">14</td>
+<td align="right">6 720 €</td>
+<td align="right">480 €</td>
+</tr>
+<tr>
+<td>Mars</td>
+<td align="right">21</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">15</td>
+<td align="right">6 300 €</td>
+<td align="right">420 €</td>
+</tr>
+<tr>
+<td>Trimestre</td>
+<td align="right">59</td>
+<td align="right">11</td>
+<td align="right">6</td>
+<td align="right">42</td>
+<td align="right">18 870 €</td>
+<td align="right">449,29 €</td>
+</tr>
+</tbody></table></figure>
+<p>Le TJM trimestriel se calcule en divisant 18 870 € par 42 jours. La moyenne simple des trois tarifs mensuels donnerait 450 €. Elle attribuerait autant de poids aux treize jours de janvier qu’aux quinze jours de mars. Plus les volumes diffèrent, plus cet écart devient visible.</p>
+<p>Pour reproduire ces calculs dans une feuille personnelle, vous pouvez nommer les plages selon les libellés ci-dessous. Les formules emploient la syntaxe française d’Excel. La première estime les journées vendues, la seconde calcule le tarif cible et la troisième consolide les mois déjà écoulés.</p>
+<pre><code>=Disponibles-Internes-SansMission
+=SI(JoursVendus&gt;0;ObjectifHT/JoursVendus;&quot;Calendrier à revoir&quot;)
+=SI(SOMME(JoursRealises)&gt;0;SOMME(VentesHT)/SOMME(JoursRealises);&quot;Aucune prestation&quot;)
+</code></pre>
+<h3>Réviser le tarif après un trimestre</h3>
+<p>À la fin de mars, l’objectif restant vaut 72 000 − 18 870, soit 53 130 €. Si Léa maintient son hypothèse de 160 jours sur l’année, elle peut encore en vendre 118. Il lui faut donc environ 450,25 € par journée restante. Pour viser un tarif entier suffisant dans ce scénario, elle pourrait arrondir à 451 €.</p>
+<p>Un client reporte ensuite huit journées à l’année suivante. Si aucun projet ne les remplace, le nombre de jours restants passe à 110. Le tarif moyen nécessaire devient 483 €. La discussion porte alors sur les missions encore ouvertes à la négociation.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Travail restant</th>
+<th align="right">Jours</th>
+<th align="right">Tarif</th>
+<th align="right">CA associé</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Missions déjà signées</td>
+<td align="right">60</td>
+<td align="right">450 €</td>
+<td align="right">27 000 €</td>
+</tr>
+<tr>
+<td>Missions à trouver</td>
+<td align="right">50</td>
+<td align="right">522,60 €</td>
+<td align="right">26 130 €</td>
+</tr>
+<tr>
+<td>Ensemble</td>
+<td align="right">110</td>
+<td align="right">483 € en moyenne</td>
+<td align="right">53 130 €</td>
+</tr>
+</tbody></table></figure>
+<p>Le tarif moyen de 483 € masque donc un effort commercial plus important. Les cinquante journées encore libres doivent produire 522,60 € chacune si Léa conserve les engagements existants et le même objectif. Elle peut aussi chercher à remplacer une partie des huit jours reportés ou revoir sa cible annuelle.</p>
+<h2>Vérifier qu’un tarif tient dans la durée</h2>
+<p>Un engagement de trois jours par semaine peut sembler compatible avec 160 jours annuels. Consultez les semaines où une autre mission arrive en recette ou en livraison. Le <a href="https://skoria-atelier-freelance.onrender.com/plan-de-charge/">plan de charge sur quatre semaines</a> permet de repérer une surcharge localisée, même si l’année reste globalement disponible.</p>
+<p>Vérifiez ensuite quand les honoraires arrivent en banque. Une mission à 500 € par jour payée après livraison peut laisser un creux de trésorerie pendant la production. Placez les dates d’encaissement envisagées dans un <a href="https://skoria-balance-agee.pages.dev/tresorerie-13-semaines/">plan de trésorerie sur treize semaines</a> et déplacez un règlement pour mesurer la sensibilité du solde.</p>
+<h2>Questions fréquentes</h2>
+<h3>Comment convertir un TJM de 450 € en taux horaire ?</h3>
+<p>Pour une journée de sept heures de prestation, la division donne environ 64,29 € HT par heure. Si une intervention d’une heure exige un déplacement et un compte rendu, incluez ces durées dans le chiffrage de la mission.</p>
+<h3>Combien de jours faut-il facturer par mois ?</h3>
+<p>À 160 jours annuels, la moyenne vaut 13,33 jours par mois. Un mois de congés et un mois de forte activité appellent des objectifs différents. Répartissez les jours sur le calendrier et vérifiez le cumul à la fin de chaque trimestre.</p>
+<h3>Que faire quand on débute sans historique ?</h3>
+<p>Préparez trois hypothèses de volume, par exemple 140, 160 et 180 jours. Comparez les tarifs correspondants aux propositions que vous pouvez réellement défendre. Dès les premières semaines, suivez les jours de prospection et les journées vendues pour remplacer progressivement les hypothèses par vos propres données.</p>
+</article></main><footer>Skoria · 17 décembre 2026 · Exercices fictifs réalisés avec assistance IA. Vérifiez les hypothèses avec vos propres documents.</footer></body></html>

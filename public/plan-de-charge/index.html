@@ -1,0 +1,223 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan de charge freelance sur quatre semaines | Skoria</title><link rel="canonical" href="https://skoria-atelier-freelance.onrender.com/plan-de-charge/"><meta name="robots" content="index,follow"><meta name="description" content="Visualisez les jours disponibles par semaine, repérez les surcharges et déplacez les tâches avec un planning interactif et un modèle Excel."><style>:root{--dark:#2e3164;--paper:#f8f8ff;--light:#ffdb9f}*{box-sizing:border-box}html{background:var(--paper);color:#1a2a34;font:18px/1.68 system-ui,sans-serif}body{margin:auto;width:min(94%,860px);padding:0 10px}header,footer{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #b9c5c7;font-size:15px}footer{margin:48px 0;border-top:1px solid #b9c5c7;border-bottom:none}header b{font-size:25px;letter-spacing:-1px}a{color:var(--dark);text-underline-offset:4px;text-decoration-thickness:1.4px;overflow-wrap:anywhere}h1,h2,h3{line-height:1.14;letter-spacing:-.03em;color:var(--dark);text-wrap:balance}h1{font-size:clamp(36px,5vw,56px);margin:12px 0 24px}h2{font-size:1.8rem;margin-top:52px}h3{margin-top:34px}small{font-size:13px;letter-spacing:.07em;font-weight:700}article>p:first-of-type{font-size:1.18rem}section{background:var(--dark);color:white;border-radius:20px;padding:clamp(16px,4vw,34px);margin:30px 0;font-size:16px}section h2{color:white;margin:0}form,output{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}output{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));margin:22px 0;color:var(--light)}output div{border-top:1px solid #ffffff66;padding-top:10px}output b{display:block;font-size:1.34rem;overflow-wrap:anywhere}label{display:flex;flex-direction:column;justify-content:space-between}input{width:100%;border:0;border-radius:7px;font:inherit;padding:10px;margin-top:5px}button,.file{display:inline-block;background:var(--light);color:var(--dark);border:0;border-radius:8px;padding:12px 17px;font:600 16px system-ui;text-decoration:none;cursor:pointer}button{background:transparent;color:white;border:1px solid #ffffff99;margin:5px 0}figure{margin:24px 0;overflow:auto}table{font-size:16px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px;text-align:left;border-bottom:1px solid #bdcbcd}th,blockquote,pre{background:#e2ecec;color:#163542}blockquote,pre{padding:16px;margin:22px 0;overflow:auto}nav{margin-top:30px}nav a{display:block;padding:20px 0;border-top:1px solid #9aafb4;font-size:1.15rem;font-weight:650}nav p{margin-top:-10px;font-size:.94rem}code{overflow-wrap:anywhere}@media print{section,section h2,output{color:black;background:white}button{display:none}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Plan de charge freelance sur quatre semaines","datePublished":"2026-12-17","url":"https://skoria-atelier-freelance.onrender.com/plan-de-charge/","description":"Visualisez les jours disponibles par semaine, repérez les surcharges et déplacez les tâches avec un planning interactif et un modèle Excel.","inLanguage":"fr","author":{"@type":"Organization","name":"Skoria"}}</script></head><body><header><b>Skoria</b><a href="/">Atelier freelance</a></header><main><article><div style="margin-top:34px"><small>EXERCICE 03 / 03</small></div><h1>Plan de charge freelance sur quatre semaines</h1><p>Un freelance a réservé treize jours de mission sur quinze jours disponibles au cours des quatre prochaines semaines. Peut-il encore accepter deux jours de travail ? La réponse dépend de leur date. Dans notre exemple, <strong>la deuxième semaine contient déjà cinq jours de prestations pour quatre jours de capacité</strong>. Il faut déplacer une journée avant de proposer un nouveau créneau.</p>
+<section><h2>Tester le planning sur un mois</h2><p>Capacités nettes fixes de 4, 4, 3 et 4 jours. Déplacez une journée de S2 à S4 pour tester le lissage.</p><form><label>S1 · jours clients<input type="number" min="0" max="1000000000" required step="0.01" value="3"></label><label>S2 · jours clients<input type="number" min="0" max="1000000000" required step="0.01" value="5"></label><label>S3 · jours clients<input type="number" min="0" max="1000000000" required step="0.01" value="3"></label><label>S4 · jours clients<input type="number" min="0" max="1000000000" required step="0.01" value="2"></label></form><output aria-live="polite"></output><a class="file" href="https://skoria-atelier-freelance.onrender.com/plan-de-charge/modele.xlsx" download>Télécharger le modèle Excel</a> <button type="button">Réinitialiser</button><p style="margin-bottom:0;font-size:14px">Modifiez une valeur pour recalculer les résultats. Les données saisies restent dans cet onglet.</p></section>
+<script>const fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:2}),eur=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});function calc(v){const free=[4,4,3,4].map((q,i)=>q-v[i]);return free.map((n,i)=>["S"+(i+1)+(n<0?" · surcharge":" · reste"),fmt(Math.abs(n))+" j"])}
+const f=document.querySelector('form'),o=document.querySelector('output')
+function update(){let a=f.checkValidity()?calc(Array.from(f.elements,x=>x.valueAsNumber)):null;o.replaceChildren();if(!a){o.textContent='Vérifiez les montants et les durées. Les données doivent être positives ou nulles et cohérentes entre elles.';return}for(let [label,n] of a){let p=document.createElement('div'),v=document.createElement('b');v.textContent=n;p.append(label,v);o.append(p)}}
+f.oninput=update;f.onsubmit=e=>e.preventDefault();document.querySelector('button').onclick=()=>{f.reset();update()};update()</script>
+
+<h2>Calculer une capacité de travail semaine par semaine</h2>
+<p>Un plan de charge rapproche le temps disponible et le travail prévu sur des périodes comparables. Pour une personne seule, une colonne par semaine et une ligne par mission constituent un bon départ. La capacité nette se calcule en retranchant des jours potentiels les absences et les tâches internes déjà réservées. Le solde est ensuite égal à la capacité nette moins les journées client prévues.</p>
+<p>Léa travaille habituellement du lundi au vendredi. Pendant les quatre semaines étudiées, elle prévoit une journée par semaine pour l’administration et la prospection. Elle ajoute une journée de formation en troisième semaine. La période de démonstration ne comporte aucun jour férié dans son calendrier de travail.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Donnée en jours</th>
+<th align="right">S1</th>
+<th align="right">S2</th>
+<th align="right">S3</th>
+<th align="right">S4</th>
+<th align="right">Total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Capacité brute</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">20</td>
+</tr>
+<tr>
+<td>Administration et prospection</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>Formation</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>Capacité nette pour les clients</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td align="right">15</td>
+</tr>
+<tr>
+<td>Missions planifiées</td>
+<td align="right">3</td>
+<td align="right">5</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">13</td>
+</tr>
+<tr>
+<td>Solde</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">0</td>
+<td align="right">+2</td>
+<td align="right">+2</td>
+</tr>
+</tbody></table></figure>
+<p>Pour personnaliser le tableau, commencez par les dates réelles. Le <a href="https://www.skoria.fr/simulateurs/jours-ouvres">calculateur de jours ouvrés de Skoria</a> donne un point de départ pour compter les journées d’une période. Ajustez ensuite le résultat à votre rythme de travail et aux fermetures qui vous concernent. Si un jour férié a déjà été déduit du total disponible, ne le déduisez pas une seconde fois dans les indisponibilités.</p>
+<h3>Pourquoi une occupation de 86,7 % peut-elle cacher une surcharge ?</h3>
+<p>Sur l’ensemble de la période, le taux de charge vaut 13 ÷ 15, soit 86,7 %. En deuxième semaine, le même calcul donne 5 ÷ 4, soit 125 %. Un tableau limité au mois afficherait une marge de deux jours et laisserait disparaître le conflit.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Semaine</th>
+<th>Calcul du taux</th>
+<th align="right">Occupation</th>
+<th>Décision à prendre</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1</td>
+<td>3 ÷ 4</td>
+<td align="right">75 %</td>
+<td>Examiner si une tâche peut être avancée</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>5 ÷ 4</td>
+<td align="right">125 %</td>
+<td>Libérer une journée</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>3 ÷ 3</td>
+<td align="right">100 %</td>
+<td>Protéger les engagements existants</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>2 ÷ 4</td>
+<td align="right">50 %</td>
+<td>Vérifier si les deux journées peuvent se suivre</td>
+</tr>
+</tbody></table></figure>
+<p>La moyenne arithmétique des quatre pourcentages donnerait 87,5 %. Pour calculer le taux global, divisez la somme des charges par la somme des capacités. La troisième semaine ne compte que trois jours disponibles. Lui donner le même poids qu’à une semaine de quatre jours modifierait le résultat.</p>
+<h2>Décomposer les engagements par mission</h2>
+<p>Léa travaille pour trois clients. La mission Atlas comprend la préparation et la présentation d’un tableau de bord. Boreal lui confie une analyse mensuelle. Cèdre a réservé deux ateliers qui dépendent des disponibilités de plusieurs participants. Pour décider quoi déplacer, il faut connaître la part des travaux qui peut être réalisée à une autre date.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Mission</th>
+<th align="right">S1</th>
+<th align="right">S2</th>
+<th align="right">S3</th>
+<th align="right">S4</th>
+<th>Contrainte principale</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Atlas</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td>Démonstration le jeudi de S2</td>
+</tr>
+<tr>
+<td>Boreal</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td>Rapport attendu le vendredi de S2</td>
+</tr>
+<tr>
+<td>Cèdre</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td>Ateliers en S2 et S3, synthèse en S4</td>
+</tr>
+<tr>
+<td>Total client</td>
+<td align="right">3</td>
+<td align="right">5</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td>Treize jours à réaliser</td>
+</tr>
+</tbody></table></figure>
+<p>Les deux jours d’Atlas prévus en S2 comprennent une journée de préparation qui peut commencer dès réception des fichiers et une journée de présentation et de finalisation. Les exports doivent arriver en fin de S1. Léa appelle le responsable pour vérifier s’il peut les transmettre dès le mercredi. Une livraison avancée lui permettrait de travailler le vendredi de S1.</p>
+<p>Avant de déplacer une tâche, notez ce qui rend ce déplacement possible. Dans cet exemple, la date d’arrivée des fichiers constitue la condition décisive. Un créneau libre le lundi de S1 ne servirait à rien si les fichiers restaient indisponibles jusqu’au mercredi soir.</p>
+<h3>Scénario A. Avancer une journée de préparation</h3>
+<p>Atlas confirme l’envoi anticipé. Léa déplace une journée de S2 vers S1. Le nombre total de journées client reste à treize. Les trois premières semaines arrivent à pleine capacité. Les deux journées libres sont désormais regroupées en S4.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Indicateur après déplacement</th>
+<th align="right">S1</th>
+<th align="right">S2</th>
+<th align="right">S3</th>
+<th align="right">S4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Capacité nette</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">3</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>Charge client révisée</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">3</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>Solde</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">2</td>
+</tr>
+</tbody></table></figure>
+<p>Si un prospect demande deux jours de formation en S4, Léa peut vérifier les dates précises avant de faire une proposition. Avec cette mission, elle atteindrait quinze jours sur quinze. Elle n’aurait plus de place pour un incident de production pendant la période. Elle doit choisir si ce niveau d’engagement est compatible avec les risques identifiés.</p>
+<h3>Scénario B. Reporter une tâche après accord du client</h3>
+<p>Supposons que les fichiers d’Atlas ne puissent pas arriver avant S2. Boreal pourrait accepter que la partie historique du rapport soit remise en S4, à condition que les chiffres du mois soient disponibles dès le vendredi convenu. Si cette partie représente une journée, le déplacement fait passer la charge à trois, quatre, trois et trois jours.</p>
+<p>Il reste une journée libre en S1 et une autre en S4. La somme est toujours égale à deux. Cette fois, une formation de deux jours consécutifs en S4 ne rentre plus. Léa peut proposer deux séances espacées si le contenu s’y prête, ou chercher une période ultérieure.</p>
+<h2>Reproduire les indicateurs dans Excel</h2>
+<p>Pour construire votre propre feuille, utilisez une colonne par semaine et des lignes distinctes pour le calendrier, les tâches internes, les engagements fermes et les options commerciales. Dans les formules illustratives suivantes, les noms désignent les valeurs de la semaine étudiée. Adaptez-les aux plages que vous choisissez.</p>
+<pre><code>=JoursBruts-Indisponibilites
+=CapaciteNette-ChargeClient
+=SI(CapaciteNette&gt;0;ChargeClient/CapaciteNette;&quot;Sans capacité&quot;)
+</code></pre>
+<p>Une semaine entièrement consacrée aux congés peut avoir une capacité nette nulle. Si une mission apparaît malgré tout, signalez son volume séparément. Un taux impossible à calculer ne doit pas masquer l’engagement qui tombe pendant la fermeture.</p>
+<h3>Distinguer les jours à déplacer des jours disponibles</h3>
+<p>Ajoutez deux lignes pour examiner séparément les besoins de déplacement et les disponibilités apparentes. Lorsque le solde est négatif, sa valeur absolue mesure la surcharge. Lorsque le solde est positif, il représente du temps encore libre dans la semaine.</p>
+<pre><code>=MAX(0;ChargeClient-CapaciteNette)
+=MAX(0;CapaciteNette-ChargeClient)
+</code></pre>
+<p>Dans le calendrier initial, les disponibilités positives totalisent trois jours, un en S1 et deux en S4. La surcharge totalise un jour en S2. La différence donne les deux jours nets de la période. Tant que le jour excédentaire reste sans solution, présenter les trois journées libres à des prospects créerait un engagement supplémentaire difficile à tenir.</p>
+<p>En mise en forme conditionnelle, vous pouvez colorer les soldes négatifs et ajouter une colonne de commentaires. Indiquez-y la mission concernée, l’action envisagée et la date de réponse attendue. Une alerte telle que « Atlas, fichiers attendus mercredi, confirmer avant mardi midi » permet de passer du constat à une décision.</p>
+<h2>Intégrer les devis en attente sans les confondre avec les missions signées</h2>
+<p>Conservez une vue des engagements fermes et une autre des demandes encore ouvertes. Si deux clients envisagent chacun de réserver les deux mêmes journées de S4, testez une hypothèse par client puis une hypothèse où les deux acceptent. La dernière fait apparaître quatre jours supplémentaires pour deux places disponibles.</p>
+<p>Une probabilité commerciale peut aider à prévoir le chiffre d’affaires sur plusieurs mois. Elle se prête moins bien à la réservation d’un créneau précis. Deux formations de deux jours avec une chance de signature de 50 % chacune représentent une espérance de deux jours. Si les deux clients confirment, il faudra quand même trouver quatre journées.</p>
+<p>Pour une prestation forfaitaire, reprenez le <a href="https://skoria-atelier-freelance.onrender.com/devis-forfait/">découpage des tâches qui a servi au devis</a>. Reportez aussi la préparation, les corrections et la transmission. Si le client a acheté un livrable complet, le temps de production reste à prévoir même si la facture tient sur une ligne.</p>
+<h2>Relier le planning aux recettes</h2>
+<p>Au <a href="https://skoria-atelier-freelance.onrender.com/calcul-tjm/">tarif de référence de 450 € par journée</a>, treize jours représentent 5 850 € HT de travail valorisé. Deux journées supplémentaires au même tarif porteraient le total à 6 750 €. Pour les missions au forfait, utilisez les montants convenus et la règle de suivi choisie pour valoriser l’avancement.</p>
+<p>Placez ensuite les dates d’encaissement dans un <a href="https://skoria-balance-agee.pages.dev/tresorerie-13-semaines/">plan de trésorerie glissant</a>. Déplacer une journée de préparation peut ne rien changer à la facturation si le paiement dépend de la livraison finale. En revanche, le report d’une démonstration qui déclenche le règlement peut affecter le solde bancaire de la semaine suivante.</p>
+<h2>Questions fréquentes</h2>
+<h3>Faut-il compter les réunions client dans la charge ?</h3>
+<p>Oui, dès qu’elles mobilisent du temps pour réaliser une mission. Prévoyez également la préparation et les comptes rendus. Regroupez les petites durées puis convertissez-les dans l’unité retenue pour le planning.</p>
+<h3>Quelle réserve de temps prévoir ?</h3>
+<p>Reprenez les dépassements des dernières semaines et examinez leur cause. Une journée de corrections systématique doit entrer dans l’estimation des tâches. Une intervention rare et imprévisible peut justifier un créneau de sécurité. Évitez de compter la même reprise dans les deux postes.</p>
+<h3>Comment actualiser le tableau chaque vendredi ?</h3>
+<p>Notez les jours consommés, estimez le travail restant et replacez les tâches inachevées selon leur nouvelle date possible. Archivez la semaine écoulée et ajoutez une quatrième semaine à venir. Vérifiez enfin les soldes hebdomadaires, les contraintes de livraison et les créneaux réellement consécutifs avant d’accepter une nouvelle mission.</p>
+</article></main><footer>Skoria · 17 décembre 2026 · Exercices fictifs réalisés avec assistance IA. Vérifiez les hypothèses avec vos propres documents.</footer></body></html>
